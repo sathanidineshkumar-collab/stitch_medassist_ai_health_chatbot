@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedAssist - Empathetic AI Healthcare</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "outline": "#727687",
+                    "on-primary-container": "#f8f7ff",
+                    "on-secondary-fixed-variant": "#3a4854",
+                    "on-surface-variant": "#424656",
+                    "surface-bright": "#f8f9ff",
+                    "outline-variant": "#c2c6d8",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-background": "#0b1c30",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-error": "#ffffff",
+                    "tertiary": "#b60009",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "primary": "#0050cb",
+                    "surface-tint": "#0054d6",
+                    "inverse-surface": "#213145",
+                    "primary-fixed": "#dae1ff",
+                    "inverse-primary": "#b3c5ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "secondary": "#52606c",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#d5e4f3",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-container": "#fff6f4",
+                    "on-secondary-container": "#586673",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#de211c",
+                    "on-secondary-fixed": "#0f1d28",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#e5eeff",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdad5",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0066ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary-fixed": "#410001",
+                    "on-primary-fixed": "#001849",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#b9c8d7",
+                    "secondary-container": "#d5e4f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "margin-desktop": "2rem",
+                    "container-max": "800px",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "2rem",
+                    "gutter": "1rem",
+                    "margin-mobile": "1.25rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 70% 30%, #eff4ff 0%, #ffffff 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<nav class="w-full sticky top-0 z-50 bg-surface-container-lowest dark:bg-on-background border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-desktop py-stack-sm">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">MedAssist</span>
+<div class="hidden md:flex gap-6">
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-bold font-label-md text-label-md" href="#">Symptom Triage</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#">Health Library</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#">Providers</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#">How it Works</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 px-4 py-2 rounded-full border border-tertiary text-tertiary font-label-md text-label-md hover:bg-tertiary-fixed transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-[20px]">emergency</span>
+                    Emergency Help
+                </button>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low cursor-pointer transition-all">notifications</span>
+<span class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low cursor-pointer transition-all">account_circle</span>
+</div>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="hero-gradient relative overflow-hidden py-24 md:py-32">
+<div class="max-w-[1200px] mx-auto px-margin-desktop grid md:grid-cols-2 gap-12 items-center">
+<div class="relative z-10 space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                        Trusted by 2M+ patients worldwide
+                    </div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg leading-tight text-on-background">
+                        Empathetic AI for Informed Health Decisions
+                    </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg">
+                        Navigate your health journey with clarity. MedAssist combines clinical precision with compassionate AI to help you understand symptoms and find the right care.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-full font-headline-md text-headline-md shadow-lg shadow-primary/20 hover:bg-primary-container transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-2">
+                            Start Symptom Triage
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-8 py-4 bg-surface-container-low text-on-surface rounded-full font-headline-md text-headline-md border border-outline-variant hover:bg-surface-container transition-all active:scale-95">
+                            Browse Health Library
+                        </button>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="glass-card p-6 rounded-3xl shadow-xl relative z-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">clinical_notes</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md">Virtual Assessment</h4>
+<p class="text-label-sm font-label-sm text-outline">Powered by MedAssist AI v4.2</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container p-4 rounded-2xl rounded-tl-none max-w-[80%]">
+<p class="text-body-md font-body-md text-on-surface">Hello! I'm your medical assistant. How are you feeling today?</p>
+</div>
+<div class="bg-primary p-4 rounded-2xl rounded-tr-none max-w-[80%] ml-auto text-on-primary">
+<p class="text-body-md font-body-md">I have a dull ache in my lower back that started this morning.</p>
+</div>
+<div class="bg-surface-container p-4 rounded-2xl rounded-tl-none max-w-[80%]">
+<p class="text-body-md font-body-md text-on-surface">I'm sorry to hear that. On a scale of 1-10, how intense is the ache?</p>
+<div class="mt-3 flex gap-2 overflow-x-auto pb-1">
+<button class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-md font-label-md hover:bg-primary hover:text-on-primary transition-colors">Mild (1-3)</button>
+<button class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-md font-label-md hover:bg-primary hover:text-on-primary transition-colors">Moderate (4-6)</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Safety First Section -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-[1200px] mx-auto px-margin-desktop">
+<div class="bg-error-container/10 border-l-4 border-tertiary p-8 rounded-xl flex flex-col md:flex-row gap-8 items-start md:items-center">
+<div class="bg-tertiary-container/20 p-4 rounded-full">
+<span class="material-symbols-outlined text-tertiary text-4xl" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex-1">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2">Safety First: Medical Protocol Integration</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-3xl">
+                            Our AI is rigorously tested against established medical triage protocols. If our system detects symptoms consistent with a life-threatening emergency, it will immediately provide local emergency contact numbers and direct triage steps.
+                        </p>
+</div>
+<button class="px-6 py-3 bg-tertiary text-on-tertiary rounded-full font-label-md text-label-md hover:opacity-90 transition-all flex items-center gap-2">
+                        View Safety Protocols
+                    </button>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-24">
+<div class="max-w-[1200px] mx-auto px-margin-desktop">
+<div class="text-center mb-16 space-y-4">
+<h2 class="text-headline-lg font-headline-lg text-on-background">Healthcare Designed for You</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Simple, secure, and medically validated support when you need it most.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1: 24/7 Accessibility -->
+<div class="md:col-span-2 bg-surface-container-low p-10 rounded-3xl flex flex-col justify-between group overflow-hidden relative">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-5xl mb-6">schedule</span>
+<h3 class="text-headline-md font-headline-md mb-4">24/7 Accessibility</h3>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-md">
+                                Whether it's 2 PM or 2 AM, our AI is ready to listen. Get immediate guidance on non-emergency symptoms without waiting for office hours.
+                            </p>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-10 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-700">
+<span class="material-symbols-outlined text-[240px]">clock_loader_60</span>
+</div>
+</div>
+<!-- Feature 2: Data Privacy -->
+<div class="bg-primary text-on-primary p-10 rounded-3xl flex flex-col">
+<span class="material-symbols-outlined text-5xl mb-6">encrypted</span>
+<h3 class="text-headline-md font-headline-md mb-4">Data Privacy</h3>
+<p class="text-body-md font-body-md opacity-90">
+                            Your health data is yours alone. We use bank-grade encryption and comply with all HIPAA regulations to ensure your privacy.
+                        </p>
+</div>
+<!-- Feature 3: Professional Validation -->
+<div class="bg-surface-container p-10 rounded-3xl flex flex-col md:flex-row items-center gap-10 md:col-span-3">
+<div class="flex-1">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6">verified_user</span>
+<h3 class="text-headline-md font-headline-md mb-4">Professional Validation</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Our medical knowledge base is curated and continuously reviewed by a board of certified physicians to ensure the highest standard of accuracy.
+                            </p>
+<div class="flex gap-4 mt-8">
+<div class="flex -space-x-3">
+<img class="w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="A professional headshot of a female doctor in a white coat with a stethoscope around her neck, clean medical office background, soft bright lighting, professional and empathetic expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuyYY3G2n2Dyn2rnliREwQdsLBD4eBlfbu-tLuqBUNENgSNm9hDQuN426lOx8nvXZ7wSsiOmFYR_RcHVg8Ob1onH_NE7KPVFBvpUecX-lrbG99pqU0b5gjL1tE08btDLS4tIyLIecBvqBuS7WU3wYDeHVBGc-43P3A-qm9BhJfsfmSxzR1PEJMirt7ryN9Y8dfetOzVgM418X9hBazyn6k9OdDtBg88tmG60sq2J9AgbuVDIFdjqpGBfodrbrwgUMQfaSm8x99Tg"/>
+<img class="w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="A professional headshot of a male doctor with grey hair and glasses, wearing a clinical blue uniform, modern hospital hallway in the background, focused and reliable look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6lOgUFvb1TWO-Llm7yq53emIH9KS3Loo8KrsfDp9kfyd1W7w_IsoC3gaqPPqmwx5l5Arl_lcOZ7dR4qzJQNYaqot727QV7W4yIFinvvoINfiHL_uvvaZnLPe0GITxawL3Rk09C8EtuDJYUjaFGh3kdNHGelBceb2p4N6NHaYgTM1jJWO-bvJWraLTaCG5lBFwFh-GnBaETuho8MV0MBAlC_9OaLBaZuQdNMFraCwZ2qvgqP3J0qocJn_SmGQacDajDuDmXU4mTQ"/>
+<img class="w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="A professional headshot of a diverse healthcare provider, smiling warmly at the camera, wearing a stethoscope, bright and airy clinical setting, high-end medical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlXQ_2kepyc1XbGZzI2RWEy3SLYqc648teP3DizuhjNLwHP52q4b0dyzAimC4DImFGJoONzNshRXU-gLTGZXI5M-rneAEf-a17VLSDy7n9JfzDM5mQP9UxweAE9713TagL98EUlp_dozh2T0od18g9LiidmeFv670ZQJLXFeeb5t8RdWcq1GNnnSamGbNJThETtRKLAGxiZ3nL-_NDdLZKenwhMh53HgoB1TnN1QxpaSXm_lL1lqic7YIQoeAqZig0nzQ_QajAIw"/>
+</div>
+<div class="text-label-sm font-label-sm self-center">
+<span class="font-bold">40+ Medical Experts</span><br/>
+                                    Ongoing clinical reviews
+                                </div>
+</div>
+</div>
+<div class="w-full md:w-1/3 aspect-video bg-white rounded-2xl overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover" data-alt="A detailed macro photograph of a high-resolution medical tablet displaying a clean, blue-toned patient chart and vital signs visualization. The device is resting on a clean wooden surface next to a stethoscope. Professional medical environment, soft natural light, minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHHpf2OEp0AEA2nAh8gS_zGQIx19BzpxMH-KGzhn9pv_M_raqllXx9qUVul4w0YX8lzjCTMqY44HfFor_pVPkB31n0kevCiIMW9kewpaFx3jHtPfFlHaiEBon7VwlhzQfIUbjHI4URDUWfA7yAKCbEUh85pD_wIBsp93JhaO7FTh1Qry7FTAYJGwrKhXcrQj6flT2ut-wi65g7qzB-5oHIYlEiIJV_448pZHTlmGr3pfbpJaCXfSFAYfDBNs1ufVyzYkXzBOA2xA"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 bg-surface-container-low/50">
+<div class="max-w-[1200px] mx-auto px-margin-desktop">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="space-y-6">
+<h2 class="text-headline-lg font-headline-lg">Trusted by Patients</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+                            "MedAssist helped me identify a potential allergic reaction late at night. The calm, step-by-step guidance prevented me from panicking and helped me understand when to seek professional help."
+                        </p>
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-surface-variant">
+<img class="w-full h-full rounded-full object-cover" data-alt="A portrait of a young woman with a relieved expression, natural lighting, soft outdoor background, high-end lifestyle photography, calm and trustworthy mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMH_AmKhlJvR2kPT_tDbgGo90rr2iZs7YTuZx3u353zCSZRCc7e-Gl8sNtt3E8VnzOIe8PGJgvhxNH1bln_NGk9g0B10dMXQXaaoCFnV4InKJ6IrGjxsMXYLoXYNXXptHiBeWyrVx_M8dU5Elxd9NvvH-74J4vmcZt642v9wXk0Lv_HG3r73qT4y755i0NtGWtFLJLwruWIG5no2VLTpSqlysfamCdOZmUWu4m57Fz5oPFjNfPOFQD81gS3diZeOYQcMxzbYOSQg"/>
+</div>
+<div>
+<h5 class="font-headline-md text-headline-md">Sarah Jenkins</h5>
+<p class="text-label-sm font-label-sm text-outline">MedAssist User since 2022</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant">
+<span class="text-headline-lg font-bold text-primary">98%</span>
+<p class="text-label-md font-label-md text-on-surface-variant">User Satisfaction</p>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant">
+<span class="text-headline-lg font-bold text-primary">15s</span>
+<p class="text-label-md font-label-md text-on-surface-variant">Avg. Response Time</p>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant">
+<span class="text-headline-lg font-bold text-primary">24/7</span>
+<p class="text-label-md font-label-md text-on-surface-variant">Clinical Monitoring</p>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant">
+<span class="text-headline-lg font-bold text-primary">HIPAA</span>
+<p class="text-label-md font-label-md text-on-surface-variant">Fully Compliant</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom CTA -->
+<section class="py-24 text-center">
+<div class="max-w-[800px] mx-auto px-margin-desktop space-y-8">
+<h2 class="text-headline-lg font-headline-lg">Your health is our priority.</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+                    Experience the next generation of healthcare triage. Empathetic, accurate, and always available.
+                </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="px-10 py-4 bg-primary text-on-primary rounded-full font-headline-md text-headline-md hover:shadow-xl hover:shadow-primary/20 transition-all">
+                        Get Started Free
+                    </button>
+<button class="px-10 py-4 bg-surface-container-lowest text-primary border-2 border-primary rounded-full font-headline-md text-headline-md hover:bg-primary-fixed transition-all">
+                        Talk to an Expert
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-stack-lg bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="max-w-[1200px] mx-auto px-margin-desktop py-stack-lg flex flex-col gap-stack-md">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-8">
+<span class="text-headline-md font-headline-md text-primary dark:text-primary-fixed-dim">MedAssist</span>
+<div class="flex flex-wrap gap-x-8 gap-y-4">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-colors duration-200 font-label-sm text-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-colors duration-200 font-label-sm text-label-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-colors duration-200 font-label-sm text-label-sm" href="#">Medical Disclaimer</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-colors duration-200 font-label-sm text-label-sm" href="#">Contact Support</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-colors duration-200 font-label-sm text-label-sm" href="#">Accessibility Statement</a>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant">
+<p class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface mb-4">
+                    © 2024 MedAssist AI. All rights reserved. Medical Disclaimer: This platform is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician.
+                </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">public</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">share</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">mail</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Hover effect for feature cards
+        const featureCards = document.querySelectorAll('.bg-surface-container-low, .bg-primary, .bg-surface-container');
+        featureCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'all 0.3s ease-out';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

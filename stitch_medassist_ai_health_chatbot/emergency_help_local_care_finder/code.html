@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Contact Directory | MedAssist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "outline": "#727687",
+                    "on-primary-container": "#f8f7ff",
+                    "on-secondary-fixed-variant": "#3a4854",
+                    "on-surface-variant": "#424656",
+                    "surface-bright": "#f8f9ff",
+                    "outline-variant": "#c2c6d8",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-background": "#0b1c30",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-error": "#ffffff",
+                    "tertiary": "#b60009",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "primary": "#0050cb",
+                    "surface-tint": "#0054d6",
+                    "inverse-surface": "#213145",
+                    "primary-fixed": "#dae1ff",
+                    "inverse-primary": "#b3c5ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "secondary": "#52606c",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#d5e4f3",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-container": "#fff6f4",
+                    "on-secondary-container": "#586673",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#de211c",
+                    "on-secondary-fixed": "#0f1d28",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#e5eeff",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdad5",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0066ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary-fixed": "#410001",
+                    "on-primary-fixed": "#001849",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#b9c8d7",
+                    "secondary-container": "#d5e4f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "margin-desktop": "2rem",
+                    "container-max": "800px",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "2rem",
+                    "gutter": "1rem",
+                    "margin-mobile": "1.25rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .emergency-shimmer {
+            background: linear-gradient(90deg, #de211c 0%, #ff5252 50%, #de211c 100%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-desktop py-stack-sm">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md text-primary tracking-tight">MedAssist</span>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Symptom Triage</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Health Library</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Providers</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">How it Works</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-tertiary-container text-on-tertiary-container px-4 py-2 rounded-lg font-bold text-label-md hover:opacity-90 active:scale-95 transition-all">
+                    Emergency Help
+                </button>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-all">account_circle</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-all">notifications</span>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Emergency Banner (Priority 1) -->
+<section class="mb-stack-lg animate-pulse">
+<div class="emergency-shimmer p-6 md:p-8 rounded-xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4 text-white">
+<div class="p-3 bg-white/20 rounded-full">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<div>
+<h1 class="text-headline-lg font-headline-lg leading-tight">Life-Threatening Emergency?</h1>
+<p class="text-body-lg opacity-90">Call 911 immediately if you are experiencing a medical emergency.</p>
+</div>
+</div>
+<a class="w-full md:w-auto bg-white text-tertiary-container text-headline-md font-bold px-12 py-4 rounded-full shadow-lg hover:bg-surface-container-low transition-all active:scale-95 text-center flex items-center justify-center gap-2" href="tel:911">
+<span class="material-symbols-outlined">call</span>
+                    Call 911
+                </a>
+</div>
+</section>
+<!-- Bento Grid: Facility Search & Hotlines -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg">
+<!-- Left Column: Search (Col Span 2) -->
+<div class="lg:col-span-2 space-y-stack-lg">
+<!-- Facility Finder -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<h2 class="text-headline-md font-headline-md">Find Care Near You</h2>
+</div>
+<div class="flex flex-col md:flex-row gap-4">
+<div class="flex-grow relative">
+<input class="w-full pl-12 pr-4 py-4 rounded-lg border-outline-variant focus:ring-primary focus:border-primary text-body-md" placeholder="Enter Zip Code or City" type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-bold text-label-md hover:bg-surface-tint transition-all">Search Facilities</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+<!-- Nearest Urgent Care Card -->
+<div class="p-6 rounded-xl bg-surface-container-low border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-label-sm">Urgent Care</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<h3 class="font-bold text-headline-md mb-1">City Health Urgent Care</h3>
+<p class="text-on-surface-variant text-body-md mb-4">0.8 miles away • Open until 10:00 PM</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-white border border-outline-variant py-2 rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">directions</span> Directions
+                                </button>
+<button class="flex-1 bg-white border border-outline-variant py-2 rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">call</span> Call
+                                </button>
+</div>
+</div>
+<!-- Nearest Hospital Card -->
+<div class="p-6 rounded-xl bg-surface-container-low border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-label-sm">ER Hospital</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<h3 class="font-bold text-headline-md mb-1">St. Jude Medical Center</h3>
+<p class="text-on-surface-variant text-body-md mb-4">2.4 miles away • Open 24 Hours</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-white border border-outline-variant py-2 rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">directions</span> Directions
+                                </button>
+<button class="flex-1 bg-white border border-outline-variant py-2 rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">call</span> Call
+                                </button>
+</div>
+</div>
+</div>
+<!-- Map Placeholder -->
+<div class="mt-8 rounded-xl overflow-hidden h-64 relative">
+<div class="absolute inset-0 bg-surface-container-high flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center" data-alt="A clean, professional digital map interface showing a suburban neighborhood with medical icons pinned to specific locations. The map uses a soft, light-themed color palette with blues and grays, maintaining a medical and sterile aesthetic. Minimalist markers represent urgent care centers and hospitals with clear typography and high-contrast labels." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBy7Tom35yULd3-I7up1MpqgdfOn4Z0T2Dl3-cBswkiexOzH1zGX9Y-rs77-316081fbzN7Jr_gKN23_2IkJlwltnVV2_opEwwevZh8GM8D7_74ubZFcof8RRgoy5TMePOQ3xuPI-W0hjCQDOmwuTbDQbWSolfy22IPUjI_HcmV4k4RQuPTFxKYU8vH3kaKdH627fhaKCIB_D_PljgpW3RjbggsdaHWy5h7sXg-WuliZ9a01OnQFgeKcfqyeizF_V8P1NZLf8dKZA')"></div>
+</div>
+</div>
+</div>
+<!-- National Health Hotlines -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">phone_in_talk</span>
+<h2 class="text-headline-md font-headline-md">National Health Hotlines</h2>
+</div>
+<div class="space-y-4">
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant rounded-xl hover:bg-primary-container/10 transition-all group" href="tel:988">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">psychiatry</span>
+</div>
+<div>
+<p class="font-bold text-body-md">Suicide &amp; Crisis Lifeline</p>
+<p class="text-on-surface-variant text-label-sm">Free, confidential support 24/7</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-bold text-headline-md text-primary group-hover:underline">988</span>
+<span class="text-label-sm text-outline">Click to call</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant rounded-xl hover:bg-primary-container/10 transition-all group" href="tel:18002221222">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div>
+<p class="font-bold text-body-md">Poison Control Center</p>
+<p class="text-on-surface-variant text-label-sm">Help for poisoning emergencies</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-bold text-headline-md text-primary group-hover:underline">1-800-222-1222</span>
+<span class="text-label-sm text-outline">Click to call</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant rounded-xl hover:bg-primary-container/10 transition-all group" href="tel:18007997233">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">diversity_1</span>
+</div>
+<div>
+<p class="font-bold text-body-md">Domestic Violence Hotline</p>
+<p class="text-on-surface-variant text-label-sm">Confidential help and advocacy</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-bold text-headline-md text-primary group-hover:underline">1-800-799-7233</span>
+<span class="text-label-sm text-outline">Click to call</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Right Column: ER Checklist (Col Span 1) -->
+<div class="space-y-stack-lg">
+<div class="bg-surface-container-highest p-8 rounded-xl border-l-[6px] border-tertiary shadow-sm sticky top-24">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h2 class="text-headline-md font-headline-md text-on-surface">When to go to the ER</h2>
+</div>
+<p class="text-body-md text-on-surface-variant mb-6">If you or someone else is experiencing any of the following, do not wait. Go to the nearest Emergency Room or call 911.</p>
+<ul class="space-y-4">
+<li class="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-bold text-on-surface">Chest pain or pressure</span>
+</li>
+<li class="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-bold text-on-surface">Difficulty breathing / Shortness of breath</span>
+</li>
+<li class="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-bold text-on-surface">Sudden confusion or loss of consciousness</span>
+</li>
+<li class="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-bold text-on-surface">Severe bleeding that won't stop</span>
+</li>
+<li class="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-bold text-on-surface">Numbness or weakness on one side</span>
+</li>
+<li class="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-bold text-on-surface">High fever that won't come down</span>
+</li>
+<li class="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-bold text-on-surface">Severe burns or deep lacerations</span>
+</li>
+</ul>
+<div class="mt-8 p-4 bg-tertiary-fixed-dim/30 rounded-lg border border-tertiary/20">
+<p class="text-label-sm font-bold text-on-tertiary-fixed-variant uppercase tracking-wider mb-2">Pro Tip</p>
+<p class="text-body-md text-on-surface-variant italic">"When in doubt, it is always safer to seek emergency medical evaluation immediately."</p>
+</div>
+</div>
+<!-- Support Card -->
+<div class="bg-primary p-8 rounded-xl text-white">
+<h3 class="text-headline-md font-bold mb-4">Need non-emergency guidance?</h3>
+<p class="text-body-md opacity-90 mb-6">Talk to our AI-powered symptom triage assistant for 24/7 informational support.</p>
+<button class="w-full bg-white text-primary py-3 rounded-lg font-bold hover:bg-surface-container-low transition-all">Start Triage Chat</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-stack-lg bg-surface-container-low border-t border-outline-variant">
+<div class="max-w-[1200px] mx-auto px-margin-desktop py-stack-lg flex flex-col gap-stack-md">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div class="flex flex-col gap-2">
+<span class="text-headline-md font-headline-md text-primary">MedAssist</span>
+<p class="text-body-md text-on-surface-variant max-w-md">Your trusted partner for immediate medical direction and health clarity.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4">
+<a class="text-on-surface-variant hover:text-primary underline text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary underline text-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary underline text-label-md" href="#">Medical Disclaimer</a>
+<a class="text-on-surface-variant hover:text-primary underline text-label-md" href="#">Contact Support</a>
+<a class="text-on-surface-variant hover:text-primary underline text-label-md" href="#">Accessibility Statement</a>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-8 mt-4">
+<p class="text-label-sm text-on-surface-variant leading-relaxed">
+                    © 2024 MedAssist AI. All rights reserved. Medical Disclaimer: This platform is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician.
+                </p>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for Zip Code formatting
+        const zipInput = document.querySelector('input[placeholder="Enter Zip Code or City"]');
+        zipInput.addEventListener('input', (e) => {
+            // Optional: Limit or format numeric input
+        });
+
+        // Tapping state for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

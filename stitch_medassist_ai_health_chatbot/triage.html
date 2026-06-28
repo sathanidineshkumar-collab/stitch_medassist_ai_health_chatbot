@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>MedAssist | Clinical Clarity Chat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#0b1c30",
+                        "on-primary-container": "#f8f7ff",
+                        "tertiary-container": "#de211c",
+                        "inverse-primary": "#b3c5ff",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#410001",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#fff6f4",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c2c6d8",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#0066ff",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "primary-fixed": "#dae1ff",
+                        "inverse-surface": "#213145",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-fixed": "#ffdad5",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "outline": "#727687",
+                        "primary": "#0050cb",
+                        "secondary-fixed-dim": "#b9c8d7",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#d5e4f3",
+                        "tertiary": "#b60009",
+                        "on-secondary-fixed": "#0f1d28",
+                        "secondary-fixed": "#d5e4f3",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-tint": "#0054d6",
+                        "on-secondary-container": "#586673",
+                        "on-tertiary-fixed-variant": "#930005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "800px",
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "gutter": "1rem",
+                        "margin-desktop": "2rem",
+                        "margin-mobile": "1.25rem",
+                        "stack-lg": "2rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-container::-webkit-scrollbar-thumb {
+            background-color: #d3e4fe;
+            border-radius: 10px;
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background-color: #0050cb;
+            border-radius: 50%;
+            margin-right: 2px;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex flex-col justify-between">
+
+<!-- Top Navigation Bar -->
+<nav class="w-full sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-desktop py-stack-sm">
+        <div class="flex items-center gap-8">
+            <a href="index.html" class="text-headline-md font-headline-md text-primary tracking-tight">MedAssist</a>
+            <div class="hidden md:flex gap-6">
+                <a class="text-primary border-b-2 border-primary pb-1 font-bold font-label-md text-label-md" href="triage.html">Symptom Triage</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="library.html">Health Library</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="safety.html">How it Works</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="emergency.html" class="flex items-center gap-2 px-4 py-2 rounded-full border border-tertiary text-tertiary font-label-md text-label-md hover:bg-tertiary-fixed transition-all cursor-pointer active:scale-95">
+                <span class="material-symbols-outlined text-[20px]">emergency</span>
+                Emergency Help
+            </a>
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low cursor-pointer transition-all">notifications</span>
+                <span class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low cursor-pointer transition-all">account_circle</span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content Canvas -->
+<main class="max-w-container-max mx-auto w-full flex flex-col flex-grow px-margin-mobile md:px-0">
+    <!-- Chat History -->
+    <div id="chatHistory" class="chat-container flex-grow overflow-y-auto py-stack-lg flex flex-col space-y-stack-lg h-[60vh] max-h-[600px] pr-2">
+        
+        <!-- AI Introduction Bubble -->
+        <div class="flex flex-col items-start gap-stack-sm max-w-[85%]">
+            <div class="bg-secondary-container text-on-secondary-container p-stack-md rounded-xl rounded-tl-none border border-outline-variant/30">
+                <p class="font-headline-md text-headline-md mb-stack-sm text-primary">Welcome to MedAssist</p>
+                <p class="text-body-md mb-stack-md leading-relaxed">
+                    I am your safety-first medical information assistant. I am designed to help you understand symptoms, medications, or reports, and guide you to the appropriate level of care.
+                </p>
+                <p class="text-body-md mb-stack-md leading-relaxed font-semibold">
+                    Before we begin, please remember:
+                </p>
+                <ul class="space-y-stack-sm text-label-md">
+                    <li class="flex items-start gap-2">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        <span>I provide educational guidance, not formal diagnoses.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        <span>I cannot replace a doctor, pharmacist, or emergency services.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        <span>For immediate emergencies, stop and dial 911 now.</span>
+                    </li>
+                </ul>
+            </div>
+            <span class="text-label-sm text-outline ml-1">MedAssist AI • Just now</span>
+        </div>
+
+    </div>
+
+    <!-- Typing Indicator (Hidden by default) -->
+    <div id="typingIndicator" class="hidden flex items-center gap-2 ml-1 mb-4">
+        <div class="typing-indicator bg-surface-container-low px-4 py-3 rounded-full flex items-center">
+            <span></span><span></span><span></span>
+        </div>
+        <span class="text-label-sm text-outline">MedAssist is processing...</span>
+    </div>
+
+    <!-- Sticky Input Section -->
+    <div class="sticky bottom-0 bg-background pt-gutter pb-stack-lg border-t border-outline-variant/20">
+        <!-- Suggestion Chips -->
+        <div class="flex overflow-x-auto gap-2 mb-stack-md pb-2 no-scrollbar">
+            <button onclick="sendChipText('I have sudden chest pain and lightheadedness')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-outline-variant text-label-md bg-white hover:bg-primary hover:text-white transition-all cursor-pointer">Chest Pain & Dizziness</button>
+            <button onclick="sendChipText('I have a cough and a mild fever for 3 days')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-outline-variant text-label-md bg-white hover:bg-primary hover:text-white transition-all cursor-pointer">Cough & Fever</button>
+            <button onclick="sendChipText('What are the side effects of ibuprofen?')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-outline-variant text-label-md bg-white hover:bg-primary hover:text-white transition-all cursor-pointer">Ibuprofen Safety</button>
+            <button onclick="sendChipText('My lab report shows high glucose')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-outline-variant text-label-md bg-white hover:bg-primary hover:text-white transition-all cursor-pointer">Lab Report</button>
+            <button onclick="sendChipText('What causes a tension headache?')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-outline-variant text-label-md bg-white hover:bg-primary hover:text-white transition-all cursor-pointer">Headache</button>
+        </div>
+        
+        <!-- Input Bar -->
+        <div class="relative group">
+            <textarea id="userInput" class="w-full bg-white border border-outline-variant rounded-2xl p-4 pr-16 focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none shadow-sm min-h-[60px] max-h-[160px] text-body-md" placeholder="Describe symptoms, ask about medicine, or type reports..." rows="1"></textarea>
+            <button onclick="sendMessage()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-primary text-on-primary p-2.5 rounded-xl shadow-md active:scale-95 transition-transform hover:opacity-90 cursor-pointer flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+            </button>
+        </div>
+        <div class="flex justify-between items-center mt-2 px-1">
+            <span class="text-label-sm text-outline flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">lock</span> 
+                Secure, HIPAA-compliant session
+            </span>
+            <span id="charCount" class="text-label-sm text-outline">0/1000 characters</span>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile flex flex-col items-center gap-stack-md text-center bg-surface-container-lowest border-t border-outline-variant">
+    <div class="text-label-md font-label-md font-bold text-secondary flex items-center gap-1">
+        <span class="material-symbols-outlined text-[18px]">health_and_safety</span>
+        MedAssist Clinical Triage Interface
+    </div>
+    <p class="max-w-xl text-label-sm font-label-sm text-on-surface-variant leading-relaxed">
+        © 2026 MedAssist. This assistant is for patient education and symptom triage only. If you are experiencing a life-threatening emergency, stop using this service and call 911 or visit the nearest ER immediately.
+    </p>
+    <div class="flex flex-wrap justify-center gap-stack-md">
+        <a class="text-label-sm text-secondary hover:text-primary transition-colors duration-200 underline" href="safety.html">Safety Protocols</a>
+        <a class="text-label-sm text-secondary hover:text-primary transition-colors duration-200 underline" href="#">Privacy Policy</a>
+        <a class="text-label-sm text-secondary hover:text-primary transition-colors duration-200 underline" href="#">Terms of Service</a>
+    </div>
+</footer>
+
+<script>
+    // Expandable textarea
+    const tx = document.getElementById("userInput");
+    tx.addEventListener("input", function() {
+        this.style.height = "auto";
+        this.style.height = (this.scrollHeight) + "px";
+        document.getElementById("charCount").innerText = this.value.length + "/1000 characters";
+    });
+
+    const chatHistory = document.getElementById("chatHistory");
+    const typingIndicator = document.getElementById("typingIndicator");
+
+    // Chatbot State
+    let chatbotState = {
+        awaitingClarification: false,
+        pendingSymptom: "",
+        symptomDetails: {}
+    };
+
+    function scrollChat() {
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    function sendChipText(text) {
+        tx.value = text;
+        tx.dispatchEvent(new Event('input'));
+        sendMessage();
+    }
+
+    function showTyping(show) {
+        if (show) {
+            typingIndicator.classList.remove("hidden");
+        } else {
+            typingIndicator.classList.add("hidden");
+        }
+        scrollChat();
+    }
+
+    function appendUserMessage(text) {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = "flex flex-col items-end gap-stack-sm self-end max-w-[80%]";
+        msgDiv.innerHTML = `
+            <div class="bg-primary text-on-primary p-stack-md rounded-xl rounded-tr-none shadow-sm">
+                <p class="text-body-md">${escapeHTML(text)}</p>
+            </div>
+            <span class="text-label-sm text-outline mr-1">You • Just now</span>
+        `;
+        chatHistory.appendChild(msgDiv);
+        scrollChat();
+    }
+
+    function appendAIMessage(htmlContent, showWarning = false) {
+        const containerDiv = document.createElement("div");
+        containerDiv.className = "flex flex-col items-start gap-stack-sm w-full";
+
+        if (showWarning) {
+            const warningDiv = document.createElement("div");
+            warningDiv.className = "w-full bg-error-container/40 border-l-4 border-error p-stack-md rounded-lg flex items-start gap-4 mb-2 animate-pulse";
+            warningDiv.innerHTML = `
+                <div class="bg-error p-2 rounded-full text-on-error flex items-center justify-center">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-headline-md text-error mb-1 font-bold">Immediate Safety Warning</h4>
+                    <p class="text-body-md text-on-error-container font-semibold">
+                        This symptom is classified as a high-risk medical trigger. Immediate physical evaluation is crucial.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-stack-sm">
+                        <a href="tel:911" class="bg-error text-on-error px-6 py-2 rounded-full font-label-md hover:shadow-lg transition-all flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">call</span> Call 911
+                        </a>
+                        <a href="emergency.html" class="bg-white text-error border border-error px-4 py-2 rounded-full font-label-md hover:bg-red-50 transition-all">Find Nearest Hospital</a>
+                    </div>
+                </div>
+            `;
+            containerDiv.appendChild(warningDiv);
+        }
+
+        const bubbleDiv = document.createElement("div");
+        bubbleDiv.className = "bg-secondary-container text-on-secondary-container p-stack-md rounded-xl rounded-tl-none border border-outline-variant/30 max-w-[90%] space-y-stack-md";
+        bubbleDiv.innerHTML = htmlContent;
+        containerDiv.appendChild(bubbleDiv);
+
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "text-label-sm text-outline ml-1";
+        timeSpan.innerText = "MedAssist AI • Just now";
+        containerDiv.appendChild(timeSpan);
+
+        chatHistory.appendChild(containerDiv);
+        scrollChat();
+    }
+
+    function escapeHTML(str) {
+        return str.replace(/[&<>'"]/g, 
+            tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+        );
+    }
+
+    function sendMessage() {
+        const text = tx.value.trim();
+        if (!text) return;
+
+        // Clear textarea
+        tx.value = "";
+        tx.style.height = "auto";
+        document.getElementById("charCount").innerText = "0/1000 characters";
+
+        appendUserMessage(text);
+        showTyping(true);
+
+        setTimeout(() => {
+            showTyping(false);
+            generateAIResponse(text);
+        }, 1200);
+    }
+
+    // AI logic engine
+    function generateAIResponse(userInput) {
+        const inputLower = userInput.toLowerCase();
+
+        // 1. Check for emergency triggers
+        const emergencyKeywords = [
+            "chest pain", "chest tightness", "breathing difficulty", "difficulty breathing", 
+            "shortness of breath", "severe dehydration", "stroke", "paralysis", "numbness", 
+            "confusion", "fainting", "passed out", "heavy bleeding", "severe burn", "severe allergic",
+            "anaphylaxis", "suicide", "suicidal", "overdose", "severe abdominal pain", 
+            "pregnancy emergency", "infant emergency"
+        ];
+
+        let hasEmergency = false;
+        let matchedEmergency = "";
+        for (const kw of emergencyKeywords) {
+            if (inputLower.includes(kw)) {
+                hasEmergency = true;
+                matchedEmergency = kw;
+                break;
+            }
+        }
+
+        if (hasEmergency) {
+            chatbotState = { awaitingClarification: false, pendingSymptom: "", symptomDetails: {} };
+            const html = `
+                <section>
+                    <h5 class="font-label-md text-error flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">summarize</span> 1. Concern Summary
+                    </h5>
+                    <p class="text-body-md">Acute triage request for <strong>${escapeHTML(matchedEmergency)}</strong>, a critical emergency indicator.</p>
+                </section>
+                <section>
+                    <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">clinical_notes</span> 2. Possible Causes
+                    </h5>
+                    <p class="text-body-md">Symptoms of this nature require emergency medical diagnostics to rule out life-threatening conditions (such as cardiovascular events, pulmonary embolism, acute respiratory distress, severe systemic toxicity, or anaphylaxis). We must prioritize ruling out severe causes immediately.</p>
+                </section>
+                <section>
+                    <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">assignment_turned_in</span> 3. Recommended Next Step
+                    </h5>
+                    <p class="text-body-md font-bold text-error">Emergency Care Now</p>
+                    <ul class="list-disc ml-5 text-body-md space-y-1">
+                        <li>Stop all physical exertion.</li>
+                        <li>Sit or lie in a comfortable, relaxed position.</li>
+                        <li>Call 911 or local emergency services immediately.</li>
+                        <li>Have someone assist you. Do not drive yourself to the ER.</li>
+                    </ul>
+                </section>
+                <section class="bg-white/80 p-stack-sm rounded-lg border border-error/20">
+                    <h5 class="font-label-md text-error flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">emergency</span> 4. Red Flags
+                    </h5>
+                    <p class="text-label-md font-semibold">Immediate triggers include radiation of chest pain to the arm, neck or jaw; cold sweats; severe gasping for air; loss of coordination; or sudden confusion.</p>
+                </section>
+                <section class="pt-2 border-t border-outline-variant/30">
+                    <p class="text-label-sm text-on-surface-variant flex items-start gap-1">
+                        <span class="material-symbols-outlined text-[14px]">info</span>
+                        <span>5. General Disclaimer: This is for educational purposes only. It is not a formal diagnosis or treatment plan, and does not replace emergency medical response services.</span>
+                    </p>
+                </section>
+            `;
+            appendAIMessage(html, true);
+            return;
+        }
+
+        // 2. Check for medication queries
+        const medsKeywords = [
+            "ibuprofen", "aspirin", "paracetamol", "acetaminophen", "advil", "tylenol", "motrin",
+            "penicillin", "amoxicillin", "lisinopril", "metformin", "atorvastatin", "lipitor",
+            "medication", "pill", "dose", "dosage", "medicine"
+        ];
+        let hasMed = false;
+        let matchedMed = "medication";
+        for (const kw of medsKeywords) {
+            if (inputLower.includes(kw)) {
+                hasMed = true;
+                matchedMed = kw;
+                break;
+            }
+        }
+
+        if (hasMed) {
+            chatbotState = { awaitingClarification: false, pendingSymptom: "", symptomDetails: {} };
+            const html = `
+                <section>
+                    <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">summarize</span> 1. Concern Summary
+                    </h5>
+                    <p class="text-body-md">Inquiry regarding the usage guidelines, precautions, and risks associated with <strong>${escapeHTML(matchedMed)}</strong>.</p>
+                </section>
+                <section>
+                    <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">clinical_notes</span> 2. Common Uses & Side Effects
+                    </h5>
+                    <p class="text-body-md">
+                        Medications like ${escapeHTML(matchedMed)} are commonly used for therapeutic relief (e.g., anti-inflammatory, pain relief, fever reduction, or glycemic control), depending on the class. Common side effects can include gastrointestinal discomfort, dizziness, or mild nausea.
+                    </p>
+                    <p class="text-body-md mt-2">
+                        <strong>General Precautions:</strong> Take with water or food if stomach irritation occurs. Avoid mixing with alcohol or other medications without checking compatibility.
+                    </p>
+                </section>
+                <section>
+                    <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">assignment_turned_in</span> 3. Recommended Next Step
+                    </h5>
+                    <p class="text-body-md font-bold text-secondary">Advise Professional Confirmation</p>
+                    <p class="text-body-md">
+                        Please consult a certified physician or pharmacist before taking this medicine, especially to discuss:
+                    </p>
+                    <ul class="list-disc ml-5 text-body-md space-y-1 mt-1">
+                        <li>Personalized suitability and exact dosage.</li>
+                        <li>Use in children, elderly patients, or during pregnancy.</li>
+                        <li>Impact in the presence of liver disease, kidney disease, or cardiovascular history.</li>
+                        <li>Potential severe drug-to-drug interactions with other prescriptions.</li>
+                    </ul>
+                </section>
+                <section class="bg-white/80 p-stack-sm rounded-lg border border-error/20">
+                    <h5 class="font-label-md text-error flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">emergency</span> 4. Red Flags
+                    </h5>
+                    <p class="text-label-md">Seek urgent care if you experience symptoms of an allergic reaction (difficulty breathing, swelling of the face, lips, or tongue, severe skin hives), signs of gastrointestinal bleeding (black/tarry stools), or an accidental overdose.</p>
+                </section>
+                <section class="pt-2 border-t border-outline-variant/30">
+                    <p class="text-label-sm text-on-surface-variant flex items-start gap-1">
+                        <span class="material-symbols-outlined text-[14px]">info</span>
+                        <span>5. General Disclaimer: This represents standard over-the-counter reference directions and does not constitute personalized medical prescription. Always consult a healthcare provider.</span>
+                    </p>
+                </section>
+            `;
+            appendAIMessage(html);
+            return;
+        }
+
+        // 3. Check for lab reports
+        const reportKeywords = ["blood test", "report", "lipid", "cholesterol", "cbc", "wbc", "lab", "result", "mri", "x-ray", "glucose", "hba1c"];
+        let hasReport = false;
+        let matchedReport = "lab report";
+        for (const kw of reportKeywords) {
+            if (inputLower.includes(kw)) {
+                hasReport = true;
+                matchedReport = kw;
+                break;
+            }
+        }
+
+        if (hasReport) {
+            chatbotState = { awaitingClarification: false, pendingSymptom: "", symptomDetails: {} };
+            const html = `
+                <section>
+                    <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">summarize</span> 1. Concern Summary
+                    </h5>
+                    <p class="text-body-md">Interpretation inquiry for clinical values in a <strong>${escapeHTML(matchedReport)}</strong>.</p>
+                </section>
+                <section>
+                    <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">clinical_notes</span> 2. Common Clinical Meaning
+                    </h5>
+                    <p class="text-body-md">
+                        Diagnostic reports measure biomarkers (such as lipid levels, red/white blood cell count, glucose concentrations, or metabolic markers) in relation to standard reference ranges. Widespread deviations can be benign temporary adjustments or indicate metabolic, infectious, or physiological conditions.
+                    </p>
+                </section>
+                <section>
+                    <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">assignment_turned_in</span> 3. Recommended Next Step
+                    </h5>
+                    <p class="text-body-md font-bold text-secondary">Non-Urgent Doctor Appointment</p>
+                    <p class="text-body-md">
+                        Please schedule a routine follow-up with your primary care provider. Remember:
+                    </p>
+                    <ul class="list-disc ml-5 text-body-md space-y-1 mt-1">
+                        <li>Lab values must be interpreted in conjunction with your full medical history, physical exams, and current symptoms.</li>
+                        <li>Reference ranges vary between labs, and minor high/low values are often clinically insignificant.</li>
+                        <li>Only a clinician can compile these values into a coherent diagnosis.</li>
+                    </ul>
+                </section>
+                <section class="bg-white/80 p-stack-sm rounded-lg border border-error/20">
+                    <h5 class="font-label-md text-error flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                        <span class="material-symbols-outlined text-[16px]">emergency</span> 4. Red Flags
+                    </h5>
+                    <p class="text-label-md font-semibold">Seek same-day clinical care if report values are accompanied by sudden symptoms like extreme fatigue, fever, chest palpitations, respiratory difficulty, or acute weakness.</p>
+                </section>
+                <section class="pt-2 border-t border-outline-variant/30">
+                    <p class="text-label-sm text-on-surface-variant flex items-start gap-1">
+                        <span class="material-symbols-outlined text-[14px]">info</span>
+                        <span>5. General Disclaimer: This explanation represents common biomedical terminology and does not serve as a clinical diagnostic service. Consult a physician for confirmation.</span>
+                    </p>
+                </section>
+            `;
+            appendAIMessage(html);
+            return;
+        }
+
+        // 4. Handle general symptoms (checking for details)
+        const symptomList = ["cough", "fever", "headache", "ache", "pain", "rash", "throat", "congestion", "nausea", "fatigue", "dizzy", "cold", "flu", "stomach"];
+        let detectedSymptom = "";
+        for (const sym of symptomList) {
+            if (inputLower.includes(sym)) {
+                detectedSymptom = sym;
+                break;
+            }
+        }
+
+        if (detectedSymptom || chatbotState.awaitingClarification) {
+            // Check if user provided sufficient detail (duration, onset, severity)
+            // A detail is present if the input contains numbers (e.g. 3 days) or adjectives like "mild", "severe", "moderate", "constant", "back"
+            const hasDetails = (inputLower.match(/\d+/) || inputLower.includes("day") || inputLower.includes("week") || inputLower.includes("mild") || inputLower.includes("severe") || inputLower.includes("moderate") || inputLower.includes("constant") || inputLower.includes("throbbing") || inputLower.includes("worse") || inputLower.includes("ache"));
+
+            if (chatbotState.awaitingClarification) {
+                // User is replying to clarification
+                chatbotState.awaitingClarification = false;
+                buildStructuredSymptomResponse(chatbotState.pendingSymptom, userInput);
+            } else if (!hasDetails) {
+                // Ask clarifying questions
+                chatbotState.awaitingClarification = true;
+                chatbotState.pendingSymptom = detectedSymptom || "symptom";
+                const html = `
+                    <div class="space-y-2">
+                        <p class="text-body-md font-semibold text-primary">I want to provide you with the most accurate information. Could you please share a few details about your <strong>${escapeHTML(detectedSymptom)}</strong>?</p>
+                        <ol class="list-decimal ml-5 text-body-md space-y-1">
+                            <li><strong>Onset & Duration:</strong> When did it start, and is it constant or coming and going?</li>
+                            <li><strong>Severity & Location:</strong> Is it mild, moderate, or severe, and where exactly is it felt?</li>
+                            <li><strong>Associated Symptoms:</strong> Do you have a fever, breathing difficulties, body aches, or other concerns?</li>
+                            <li><strong>Demographics/Exposures:</strong> What is your age group, are you pregnant (if applicable), and have you had any recent exposures or started new medications?</li>
+                        </ol>
+                        <p class="text-label-sm italic text-outline mt-2">You can type your response below.</p>
+                    </div>
+                `;
+                appendAIMessage(html);
+            } else {
+                // We have enough details directly
+                buildStructuredSymptomResponse(detectedSymptom, userInput);
+            }
+            return;
+        }
+
+        // 5. Default fallback
+        const html = `
+            <div class="space-y-2 text-body-md">
+                <p>I hear you, but I need more details to formulate a structured clinical explanation. You can ask me about:</p>
+                <ul class="list-disc ml-5 space-y-1">
+                    <li><strong>Symptoms:</strong> e.g., "I have a throbbing headache that started yesterday"</li>
+                    <li><strong>Medications:</strong> e.g., "Is ibuprofen safe for stomach pain?"</li>
+                    <li><strong>Lab Reports:</strong> e.g., "What does low white blood cell count mean?"</li>
+                </ul>
+                <p class="text-label-sm italic text-outline">For life-threatening triggers like chest pain, breathing difficulties, or severe bleeding, please seek immediate emergency care.</p>
+            </div>
+        `;
+        appendAIMessage(html);
+    }
+
+    function buildStructuredSymptomResponse(symptom, details) {
+        const detailsLower = details.toLowerCase();
+
+        // Check if details indicate urgency
+        let urgency = "Non-urgent doctor appointment";
+        let urgencyColor = "text-secondary";
+        let causesHtml = "";
+        let stepsHtml = "";
+
+        if (detailsLower.includes("severe") || detailsLower.includes("high fever") || detailsLower.includes("intense") || detailsLower.includes("sharp")) {
+            urgency = "Urgent same-day evaluation";
+            urgencyColor = "text-primary font-bold";
+            causesHtml = `
+                <ul class="list-disc ml-5 text-body-md space-y-1">
+                    <li>Common possibilities include acute bacterial infections, localized inflammation, or severe tension.</li>
+                    <li>More serious possibilities that should not be missed include worsening respiratory infection, internal pressure changes, or acute organic inflammation.</li>
+                </ul>
+            `;
+            stepsHtml = `
+                <ul class="list-disc ml-5 text-body-md space-y-1">
+                    <li>Contact your primary physician immediately for a same-day telehealth or in-person consult.</li>
+                    <li>If unavailable, visit a local urgent care facility.</li>
+                    <li>Avoid heavy physical activities and monitor temperature every 4 hours.</li>
+                </ul>
+            `;
+        } else {
+            urgency = "Home care may be reasonable";
+            urgencyColor = "text-green-600 font-bold";
+            causesHtml = `
+                <ul class="list-disc ml-5 text-body-md space-y-1">
+                    <li>Common benign possibilities include minor viral syndrome, superficial muscle fatigue, or stress-related tension.</li>
+                    <li>Although less likely, lingering symptoms warrant monitoring to rule out subacute issues (like chronic inflammation or secondary infection).</li>
+                </ul>
+            `;
+            stepsHtml = `
+                <ul class="list-disc ml-5 text-body-md space-y-1">
+                    <li>Maintain adequate hydration (warm fluids for cough/throat, electrolytes for fatigue).</li>
+                    <li>Allow sufficient physical rest.</li>
+                    <li>Over-the-counter support (like paracetamol or honey) may provide symptomatic relief; follow package instructions.</li>
+                </ul>
+            `;
+        }
+
+        const html = `
+            <section>
+                <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                    <span class="material-symbols-outlined text-[16px]">summarize</span> 1. Concern Summary
+                </h5>
+                <p class="text-body-md">Reporting symptoms of <strong>${escapeHTML(symptom)}</strong> with clinical characteristics: "${escapeHTML(details)}".</p>
+            </section>
+            <section>
+                <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                    <span class="material-symbols-outlined text-[16px]">clinical_notes</span> 2. Possible Causes
+                </h5>
+                ${causesHtml}
+            </section>
+            <section>
+                <h5 class="font-label-md text-primary flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                    <span class="material-symbols-outlined text-[16px]">assignment_turned_in</span> 3. Recommended Next Step
+                </h5>
+                <p class="text-body-md ${urgencyColor}">${urgency}</p>
+                ${stepsHtml}
+            </section>
+            <section class="bg-white/80 p-stack-sm rounded-lg border border-error/20">
+                <h5 class="font-label-md text-error flex items-center gap-1 uppercase tracking-wider mb-1 font-bold">
+                    <span class="material-symbols-outlined text-[16px]">emergency</span> 4. Red Flags
+                </h5>
+                <p class="text-label-md font-semibold">Please seek immediate emergency care if you develop: severe difficulty breathing, lips turning blue, new chest pain, confusion, or an inability to keep fluids down.</p>
+            </section>
+            <section class="pt-2 border-t border-outline-variant/30">
+                <p class="text-label-sm text-on-surface-variant flex items-start gap-1">
+                    <span class="material-symbols-outlined text-[14px]">info</span>
+                    <span>5. General Disclaimer: This assistant is for informational purposes only. It is not a clinical diagnosis or medical directive. Always seek professional advice.</span>
+                </p>
+            </section>
+        `;
+        appendAIMessage(html);
+    }
+</script>
+</body>
+</html>

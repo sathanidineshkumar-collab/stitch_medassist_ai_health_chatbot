@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Health Library | MedAssist AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "outline": "#727687",
+                    "on-primary-container": "#f8f7ff",
+                    "on-secondary-fixed-variant": "#3a4854",
+                    "on-surface-variant": "#424656",
+                    "surface-bright": "#f8f9ff",
+                    "outline-variant": "#c2c6d8",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-background": "#0b1c30",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-error": "#ffffff",
+                    "tertiary": "#b60009",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "primary": "#0050cb",
+                    "surface-tint": "#0054d6",
+                    "inverse-surface": "#213145",
+                    "primary-fixed": "#dae1ff",
+                    "inverse-primary": "#b3c5ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "secondary": "#52606c",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#d5e4f3",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-container": "#fff6f4",
+                    "on-secondary-container": "#586673",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#de211c",
+                    "on-secondary-fixed": "#0f1d28",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#e5eeff",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdad5",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0066ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary-fixed": "#410001",
+                    "on-primary-fixed": "#001849",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#b9c8d7",
+                    "secondary-container": "#d5e4f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "margin-desktop": "2rem",
+                    "container-max": "800px",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "2rem",
+                    "gutter": "1rem",
+                    "margin-mobile": "1.25rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface transition-colors duration-300">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-desktop py-stack-sm">
+<div class="text-headline-md font-headline-md text-primary tracking-tight cursor-pointer active:scale-95 duration-150">
+                MedAssist
+            </div>
+<!-- Desktop Navigation -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Symptom Triage</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold text-label-md font-label-md" href="#">Health Library</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Providers</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">How it Works</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md shadow-sm hover:opacity-90 active:scale-95 transition-all">
+                    Emergency Help
+                </button>
+</div>
+</div>
+</nav>
+<main class="max-w-[1200px] mx-auto px-margin-desktop py-stack-lg">
+<!-- Header & Search -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md mb-12">
+<div class="space-y-2">
+<h1 class="text-headline-lg font-headline-lg text-on-background">Professional Health Library</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl">
+                    Reliable, evidence-based medical information reviewed by clinical specialists to help you navigate your health journey.
+                </p>
+</div>
+<div class="relative w-full md:w-96 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none text-body-md font-body-md transition-all" placeholder="Search medical topics..." type="text"/>
+</div>
+</header>
+<!-- Featured Guide Section (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-16">
+<div class="md:col-span-8 relative overflow-hidden rounded-3xl min-h-[400px] flex items-end group shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A professional medical setting showing a high-tech laboratory with clean blue lighting. A female doctor is examining complex digital health data on a sleek, transparent holographic display. The atmosphere is clinical yet reassuringly advanced, featuring a crisp white and soft blue color palette that conveys expert authority and modern medical clarity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDmmalWiyACzv6iVGRVRvhCNaYriOe0YqA4EntXthswTgt6TToDxqB4BYWA_ASTFgImFh06acPcxmpFDTD5RKl0BaLOSMXMNfOI_WlrHndEbEflV1o6iigqXbU8e82oP4J3vXdJ7UK5z96jXZ0pOnc4_kT83wM-OOGqq6DN1yTZ-yKMcVshNXilo6vvGrYJGhqjRIpaGnMglOy0W4fD9P-u2b9VOy35lVTMYkXrwYNxQaoQxiT5RXQrMWD8lZSFMxaCH5RQXRjRZQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-on-background/20 to-transparent"></div>
+<div class="relative p-10 text-white z-10">
+<span class="inline-block px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-label-sm font-label-sm mb-4">FEATURED GUIDE</span>
+<h2 class="text-headline-lg font-headline-lg mb-4 leading-tight">Mastering Preventive Care: <br/>A Lifelong Strategy</h2>
+<p class="text-body-md font-body-md mb-6 max-w-lg text-surface-variant">Understand how simple diagnostic screenings and lifestyle adjustments can significantly reduce long-term health risks.</p>
+<button class="bg-white text-on-background px-8 py-3 rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-all">Read Guide</button>
+</div>
+</div>
+<div class="md:col-span-4 grid grid-rows-2 gap-6">
+<div class="bg-primary text-on-primary rounded-3xl p-8 flex flex-col justify-between shadow-sm">
+<div>
+<span class="material-symbols-outlined text-[40px] mb-4">clinical_notes</span>
+<h3 class="text-headline-md font-headline-md mb-2">Daily Health Brief</h3>
+</div>
+<p class="text-label-md font-label-md opacity-90">Latest updates on respiratory wellness and seasonal allergies.</p>
+</div>
+<div class="bg-surface-container-high text-on-surface rounded-3xl p-8 flex flex-col justify-between shadow-sm border border-outline-variant/30">
+<div>
+<span class="material-symbols-outlined text-[40px] text-primary mb-4">stethoscope</span>
+<h3 class="text-headline-md font-headline-md mb-2">Provider Tools</h3>
+</div>
+<a class="text-primary font-bold flex items-center gap-2 hover:gap-3 transition-all" href="#">
+                        Access Resources <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-3 mb-10 overflow-x-auto pb-4">
+<span class="text-label-md font-label-md text-on-surface-variant mr-2">Filter by:</span>
+<button class="px-5 py-2 bg-primary text-on-primary rounded-full text-label-md font-label-md whitespace-nowrap">All Resources</button>
+<button class="px-5 py-2 bg-surface-container-low border border-outline-variant text-on-surface-variant rounded-full text-label-md font-label-md hover:bg-surface-container-high hover:text-primary transition-all whitespace-nowrap">General Health</button>
+<button class="px-5 py-2 bg-surface-container-low border border-outline-variant text-on-surface-variant rounded-full text-label-md font-label-md hover:bg-surface-container-high hover:text-primary transition-all whitespace-nowrap">Chronic Conditions</button>
+<button class="px-5 py-2 bg-surface-container-low border border-outline-variant text-on-surface-variant rounded-full text-label-md font-label-md hover:bg-surface-container-high hover:text-primary transition-all whitespace-nowrap">Preventive Care</button>
+<button class="px-5 py-2 bg-surface-container-low border border-outline-variant text-on-surface-variant rounded-full text-label-md font-label-md hover:bg-surface-container-high hover:text-primary transition-all whitespace-nowrap">Mental Wellness</button>
+<button class="px-5 py-2 bg-surface-container-low border border-outline-variant text-on-surface-variant rounded-full text-label-md font-label-md hover:bg-surface-container-high hover:text-primary transition-all whitespace-nowrap">Pediatrics</button>
+</div>
+<!-- Article Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/50 hover:shadow-lg transition-all group">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro photograph of fresh, vibrant vegetables like kale, berries, and citrus fruits organized in a clean, minimalist kitchen setting. The lighting is soft and natural, emphasizing the textures and organic colors. The scene feels clinical yet approachable, representing high-quality nutritional science with a bright, professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqoHiJRXchqj_SfS0OXcCtxCs41KAKDTMsZ9p7MMTdsXL4gOA8a9omWV-4wmEb6TOxDW2VhDHFfwxpUEgqQLl1t-Aes_tXUjWNzMjYAY6pIOTp6ldR643nxRoRPJQohx-ViiWB3wCmbdV0XgM-quks4KzW78dxFRH5PlmXTf1oRy61wlQU0n-P8P7zX9B_Q3t8UHwSZUUKuVTpPgLfppsx0QSNX0lQWRiAw2x1mbFpp_6MwdriJzwvP7F52CZ6DXBC4m7KBBUNSQ"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-label-sm font-label-sm text-primary mb-2 uppercase tracking-wider">Nutrition</span>
+<h3 class="text-headline-md font-headline-md mb-3 group-hover:text-primary transition-colors">The Gut-Brain Connection: Explained</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-3 mb-6">Discover the biological pathways that link your digestive health to your mood and cognitive function.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">8 min read</span>
+<button class="text-primary font-bold flex items-center gap-1 hover:gap-2 transition-all group/btn">
+                            Read More <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/50 hover:shadow-lg transition-all group">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A serene, minimalist illustration of a human heart silhouette filled with soft, glowing blue light and delicate neural patterns. The background is a clean off-white. The visual style is modern medical art, focusing on clarity and empathy. It represents advanced cardiology and cardiovascular health through a sophisticated and calm visual lens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIjaUGi9hB5Bb41uEEyC-rKriuZyZK-JZuwQ1iIvZyCy_MbBYtZynB4P2gYpZuQrakeCQfTgQnHnYj7ZM8uaS8Mgap9mz5czK5lRLeZ41M4GPW16Tly-9D4uJtmRT5ywT52bxnJcSO7ILEK93bRt8IK9EthXe-_lHCNq9_xEWpBOXjxDWKHUbwpnexJz4f0zAvoKdmbFSElYcyHJDpsNZQu4dHZMY7oVFBPGoqYNWBTrxmVIhiLQEU6o9cdrwux5fi59gd_oUCrw"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-label-sm font-label-sm text-primary mb-2 uppercase tracking-wider">Cardiology</span>
+<h3 class="text-headline-md font-headline-md mb-3 group-hover:text-primary transition-colors">Monitoring Blood Pressure at Home</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-3 mb-6">A step-by-step professional guide on how to get clinical-grade accuracy from your home monitoring devices.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">5 min read</span>
+<button class="text-primary font-bold flex items-center gap-1 hover:gap-2 transition-all group/btn">
+                            Read More <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/50 hover:shadow-lg transition-all group">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist workplace setup showing a sleek ergonomic chair and a height-adjustable desk in a bright, modern office with soft daylight. The environment is impeccably organized, with light wood and metallic finishes. The photo emphasizes posture, ergonomic design, and a professional workspace that promotes long-term physical health and focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsVHqdKzSsewXxgMbaSxjTayUR_XiYqLQddYC1dM6swgk8jHw6SmBdbe-KgvwEkoRdZDdMg3uL1PLmr1SkaugxnB24q8U6rfUceEUdVmZKPO35FsSyjGBGdghUoCwSg1-tqBtZfUckHVSnCJpQKbSRxyb3wKlMtpZHLIvB5GApamgZx_G3dxxCGFk0uttnBUdkPM5Lc3AnTF-2ySh1SaMTLVZw6Let9wVX9un4yWRf-XuUy9ApQIYqeopXhjlCHLAxAL2ynWPjgw"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-label-sm font-label-sm text-primary mb-2 uppercase tracking-wider">Ergonomics</span>
+<h3 class="text-headline-md font-headline-md mb-3 group-hover:text-primary transition-colors">Posture and Spinal Health in Tech</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-3 mb-6">Combat the effects of a sedentary lifestyle with these clinical adjustments to your daily workstation setup.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">12 min read</span>
+<button class="text-primary font-bold flex items-center gap-1 hover:gap-2 transition-all group/btn">
+                            Read More <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/50 hover:shadow-lg transition-all group">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A soft, dreamlike image of an abstract sleep mask resting on high-quality white linen sheets. The lighting is low and warm, creating a tranquil and cozy nighttime atmosphere. Subtle blue accents suggest a calming, restorative sleep environment. This professional lifestyle photograph focuses on rest, wellness, and the science of healthy sleep habits." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtjRk0JaxVKzO8lP18EeEbNuqg81lE_savb6dkPnoWajITpP_33g6RRjYILvGd7ROuk-hhwH35QpPMcHQDip_utdW2yti2s_YyOPqldXLC8CivO52m8jcq3C3xw_zc4uPx30E9CL9qeYP515FBH_ZgabP8yuLtlojHLd1V0e6FAavNNNINFxSbT06yXdj2PDxxppgSN2p4PYDGl6uj0r7M-WLV6iMQftJg2fjkO3lO_wi8RUgUWkdHELclQj07rVgh6fQe3Z9sag"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-label-sm font-label-sm text-primary mb-2 uppercase tracking-wider">Wellness</span>
+<h3 class="text-headline-md font-headline-md mb-3 group-hover:text-primary transition-colors">The Science of Deep Sleep</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-3 mb-6">Explore the neurological stages of sleep and how they impact physical recovery and mental clarity.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">10 min read</span>
+<button class="text-primary font-bold flex items-center gap-1 hover:gap-2 transition-all group/btn">
+                            Read More <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/50 hover:shadow-lg transition-all group">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-tech digital medical illustration of a generic medication molecule interacting with cellular receptors. The visual style is clean, clinical 3D rendering using a palette of translucent glass, primary blue, and soft whites. It represents the precision of modern pharmacology and drug therapy in a sophisticated and professional manner." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEIN9MWUpLzsPrPSjgOLa7nza-zX9adQHmxUehZ6M5-GRtTRt-_n1slLLsLcpKZNhIAPQ4Bwp1OTbR8Ky9u6OfJjOn3Xmeioa6SIg9XPRu-adQBl4Uw5WG8zS5dziNTdToK4I_v0jiGfQGq8cTT00tZWvpKpvJpKypdKoRZGhMGjOgxCdrY2wCVvuM5FHZi5ZduH4XQlAfpsEzRyLiGx-0XNHBddNZ2KKqZIAxaYzwvgVcoHdCjgPwUyDsvXUAU7HbhVEBtSJhhw"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-label-sm font-label-sm text-primary mb-2 uppercase tracking-wider">Chronic Care</span>
+<h3 class="text-headline-md font-headline-md mb-3 group-hover:text-primary transition-colors">Managing Complex Prescriptions</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-3 mb-6">Expert advice on organizing multiple medications and understanding potential drug interactions safely.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">15 min read</span>
+<button class="text-primary font-bold flex items-center gap-1 hover:gap-2 transition-all group/btn">
+                            Read More <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/50 hover:shadow-lg transition-all group">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A friendly, high-end pediatric clinical setting with colorful yet minimalist wall art and wooden toys. The room is flooded with bright, soft light and features clean white surfaces. It conveys a welcoming, safe, and professional environment for child healthcare, using a modern design aesthetic to reduce anxiety." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3383qvF6-q3ZkLOTjvY1q3AsAnsNmOaihuCSJnBJzuaiktLgguBiZTEennW_YHSRces-8NVEeVKyrIXytsHJ22IgGU1Uoa-9MlKk_UQcEEbSJH3RFDoVFMjMSdeIdBB6-PoRAAOaQp4dslEQqBTXU53g9fcTjO5KxO08-cnSYovAT3B6u5470x7liPaMF97JqMr9A8vmySlofP120oEIKF_eUaf-6PtVLS7wX4YMB9pa_BRDuZjcSXVMychO8GxgZ8xWlL_By-g"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-label-sm font-label-sm text-primary mb-2 uppercase tracking-wider">Pediatrics</span>
+<h3 class="text-headline-md font-headline-md mb-3 group-hover:text-primary transition-colors">First Year Milestones: A Guide</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-3 mb-6">What to expect in your infant's physical and neurological development during the critical first 12 months.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">20 min read</span>
+<button class="text-primary font-bold flex items-center gap-1 hover:gap-2 transition-all group/btn">
+                            Read More <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-16 flex justify-center">
+<button class="flex items-center gap-3 px-8 py-3 border-2 border-primary text-primary rounded-full font-label-md text-label-md hover:bg-primary-container hover:text-on-primary transition-all active:scale-95">
+                Load More Resources
+                <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</main>
+<!-- Emergency Warning Box (Sticky/Bottom) -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-[600px] z-40">
+<div class="bg-error-container border-l-4 border-tertiary p-5 rounded-r-xl shadow-lg flex items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary mt-1">warning</span>
+<div>
+<h4 class="text-on-error-container font-bold text-label-md">Medical Emergency?</h4>
+<p class="text-on-error-container text-label-sm opacity-90">If you are experiencing severe symptoms, please do not wait.</p>
+</div>
+</div>
+<button class="bg-tertiary text-on-tertiary px-5 py-2 rounded-lg text-label-sm font-label-sm hover:opacity-90 active:scale-95 transition-all whitespace-nowrap">
+                Call Emergency
+            </button>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-stack-lg bg-surface-container-low border-t border-outline-variant">
+<div class="max-w-[1200px] mx-auto px-margin-desktop py-stack-lg flex flex-col gap-stack-md">
+<div class="flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="max-w-md">
+<div class="text-headline-md font-headline-md text-primary mb-4">MedAssist AI</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">
+                        Empowering patients with clinical clarity through advanced AI-driven medical insights and expert health education.
+                    </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+<div class="flex flex-col gap-2">
+<span class="text-label-sm font-label-sm text-on-surface mb-2 uppercase tracking-tighter opacity-50">Platform</span>
+<a class="text-on-surface-variant hover:text-primary underline transition-colors text-label-sm font-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="text-label-sm font-label-sm text-on-surface mb-2 uppercase tracking-tighter opacity-50">Support</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Contact Support</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Accessibility Statement</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="text-label-sm font-label-sm text-on-surface mb-2 uppercase tracking-tighter opacity-50">Content</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Medical Disclaimer</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-md flex flex-col gap-4">
+<p class="text-label-sm font-label-sm text-on-surface-variant opacity-70 leading-relaxed">
+                    © 2024 MedAssist AI. All rights reserved. Medical Disclaimer: This platform is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician.
+                </p>
+</div>
+</div>
+</footer>
+<script>
+        // Simple search interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            // Future: Implement filtering logic
+            console.log('Searching for:', e.target.value);
+        });
+
+        // Chip selection interaction
+        const filterButtons = document.querySelectorAll('.flex.overflow-x-auto button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary');
+                btn.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>
